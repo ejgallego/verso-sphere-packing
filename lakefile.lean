@@ -8,6 +8,7 @@ require mathlib from git "https://github.com/leanprover-community/mathlib4" @ "v
 package SpherePackingBlueprint where
   precompileModules := false
   leanOptions := #[
+    ⟨`weak.verso.blueprint.project, "SpherePackingBlueprint"⟩,
     ⟨`experimental.module, true⟩,
     ⟨`pp.unicode.fun, true⟩,
     ⟨`autoImplicit, false⟩,
