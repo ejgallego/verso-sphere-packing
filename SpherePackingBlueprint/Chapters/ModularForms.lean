@@ -409,13 +409,13 @@ This is exercise 1.2.8 of \cite{first course}.
 \end{proof}
 ```
 
-:::lemma_ "lemma:E2-transform-general" (lean := "E₂_slash_transform") (parent := "eisenstein_discriminant") (uses := "lemma:E2-transform-S, def:E2")
+:::lemma_ "lemma:E2-transform-general" (parent := "eisenstein_discriminant") (lean := "EisensteinSeries.E2_slash_action") (uses := "def:E2, lemma:E2-transform-S")
 We have
 $$`(cz + d)^{-2} E_2\left(\frac{az + b}{cx + d}\right) = E_2(z) - \frac{6ic}{\pi (cz + d)}, \quad \begin{pmatrix} a & b \\ c & d\end{pmatrix} \in \mathrm{SL}_{2}(\mathbb{Z}).`
 :::
 
 ```tex "lemma:E2-transform-general"
-\begin{lemma}\label{lemma:E2-transform-general}\leanok\lean{E₂_slash_transform}\uses{lemma:E2-transform-S, def:E2}
+\begin{lemma}\label{lemma:E2-transform-general}\leanok\lean{EisensteinSeries.E2_slash_action}\uses{lemma:E2-transform-S, def:E2}
 \begin{equation}\label{eqn:E2-transform-general}
 (cz + d)^{-2} E_2\left(\frac{az + b}{cx + d}\right) = E_2(z) - \frac{6ic}{\pi (cz + d)}, \quad \begin{pmatrix} a & b \\ c & d\end{pmatrix} \in \mathrm{SL}_{2}(\mathbb{Z}).
 \end{equation}
@@ -983,16 +983,13 @@ $H_{2}$, $H_{3}$, and $H_{4}$ belong to $M_2(\Gamma(2))$.
 ```
 
 :::proof "lemma:theta-modular"
-From {bpref "lemma:theta-slash-invariant"}[] and
-{bpref "lemma:theta-bounded-im-infty"}[], it remains ot prove that
-$`H_2`, $`H_3` and $`H_4` are holomorphic on $`\mathbb{H}`.
-fill in proof.
+From {bpref "lemma:theta-slash-invariant"}[] and {bpref "lemma:theta-bounded-im-infty"}[], it remains to prove that $`H_2`, $`H_3` and $`H_4` are holomorphic on $`\mathbb{H}`. *TODO:* fill in proof.
 :::
 
 ```tex "lemma:theta-modular" (slot := "proof")
 \begin{proof}
     \leanok
-    From \cref{lemma:theta-slash-invariant} and \cref{lemma:theta-bounded-im-infty}, it remains ot prove that $H_2$, $H_3$ and $H_4$ are holomorphic on $\mathbb{H}$. \todo{fill in proof.}
+    From \cref{lemma:theta-slash-invariant} and \cref{lemma:theta-bounded-im-infty}, it remains to prove that $H_2$, $H_3$ and $H_4$ are holomorphic on $\mathbb{H}$. \todo{fill in proof.}
 \end{proof}
 ```
 
@@ -1198,14 +1195,14 @@ By the transformation law \eqref{eqn:H2-transform-S}, it is enough to prove the 
 \end{proof}
 ```
 
-:::definition "def:derivative" (lean := "D") (parent := "serre_derivative")
+:::definition "def:derivative" (parent := "serre_derivative") (lean := "Derivative.normalizedDerivOfComplex")
 Let $`F` be a quasimodular form.
 We define the (normalized) derivative of $`F` as
 $$`F' = DF := \frac{1}{2\pi i} \frac{\dd}{\dd z} F.`
 :::
 
 ```tex "def:derivative"
-\begin{definition}\label{def:derivative} \lean{D} \leanok
+\begin{definition}\label{def:derivative} \lean{Derivative.normalizedDerivOfComplex} \leanok
 Let $F$ be a quasimodular form.
 We define the (normalized) derivative of $F$ as
 \begin{equation}\label{eqn:derivative}
@@ -1214,14 +1211,14 @@ We define the (normalized) derivative of $F$ as
 \end{definition}
 ```
 
-:::lemma_ "lemma:der-q-series" (lean := "D_qexp_tsum_pnat") (parent := "serre_derivative") (uses := "def:derivative")
+:::lemma_ "lemma:der-q-series" (parent := "serre_derivative") (lean := "D_qexp_term, D_qexp_tsum_pnat") (uses := "def:derivative")
 We have an equality of operators $`D = q \frac{\dd}{\dd q}`.
 In particular, if $`F(z) = \sum_{n \ge n_0} a_n q^n`, then
 $`F'(z) = \sum_{n \ge n_0} n a_n q^n`.
 :::
 
 ```tex "lemma:der-q-series"
-\begin{lemma}\label{lemma:der-q-series}\uses{def:derivative}\lean{D_qexp_tsum_pnat}\leanok
+\begin{lemma}\label{lemma:der-q-series}\uses{def:derivative}\lean{D_qexp_term, D_qexp_tsum_pnat}\leanok
 We have an equality of operators $D = q \frac{\dd}{\dd q}$.
 In particular, the $q$-series of the derivative of a quasimodular form $F(z) = \sum_{n \ge n_0} a_n q^n$ is $F'(z) = \sum_{n \ge n_0} n a_n q^n$.
 \end{lemma}
@@ -1238,14 +1235,14 @@ Directly follows from the definition \eqref{def:derivative}, where $\frac{1}{2 \
 \end{proof}
 ```
 
-:::definition "def:serre-der" (lean := "serre_D") (parent := "serre_derivative") (uses := "def:derivative, def:E2")
+:::definition "def:serre-der" (parent := "serre_derivative") (lean := "Derivative.serreDerivative") (uses := "def:E2, def:derivative")
 For $`k \in \mathbb{R}`, define the weight-$`k` Serre derivative
 $`\partial_k` of a modular form $`F` by
 $$`\partial_k F := F' - \frac{k}{12} E_2 F.`
 :::
 
 ```tex "def:serre-der"
-\begin{definition}\label{def:serre-der}\uses{def:derivative, def:E2}\leanok \lean{serre_D}
+\begin{definition}\label{def:serre-der}\uses{def:derivative, def:E2}\leanok \lean{Derivative.serreDerivative}
 For $k \in \mathbb{R}$, define the weight $k$ Serre derivative $\partial_{k}$ of a modular form $F$ as
 \begin{equation}\label{eqn:serre-der}
     \partial_{k}F := F' - \frac{k}{12} E_2 F.
@@ -1253,7 +1250,7 @@ For $k \in \mathbb{R}$, define the weight $k$ Serre derivative $\partial_{k}$ of
 \end{definition}
 ```
 
-:::theorem "thm:serre-der-equiv-action" (lean := "serre_D_slash_equivariant") (parent := "serre_derivative") (uses := "def:serre-der, def:E2, lemma:E2-transform-general")
+:::theorem "thm:serre-der-equiv-action" (parent := "serre_derivative") (lean := "Derivative.serreDerivative_slash_equivariant") (uses := "def:E2, def:serre-der, lemma:E2-transform-general")
 Serre derivative $`\partial_k` is equivariant with the slash action of
 $`\mathrm{SL}_{2}(\mathbb{Z})` in the sense that
 $$`\partial_{k} (F|_{k}\gamma) = (\partial_{k} F)|_{k+2}\gamma, \quad \forall \gamma \in \mathrm{SL}_{2}(\mathbb{Z}).`
@@ -1261,7 +1258,7 @@ $$`\partial_{k} (F|_{k}\gamma) = (\partial_{k} F)|_{k+2}\gamma, \quad \forall \g
 
 ```tex "thm:serre-der-equiv-action"
 \begin{theorem}
-\label{thm:serre-der-equiv-action}\uses{def:serre-der, def:E2, lemma:E2-transform-general}\lean{serre_D_slash_equivariant}\leanok
+\label{thm:serre-der-equiv-action}\uses{def:serre-der, def:E2, lemma:E2-transform-general}\lean{Derivative.serreDerivative_slash_equivariant}\leanok
 Serre derivative $\partial_{k}$ is equivariant with the slash action of $\mathrm{SL}_{2}(\mathbb{Z})$ in the following sense:
 \begin{equation}
     \partial_{k} (F|_{k}\gamma) = (\partial_{k} F)|_{k+2}\gamma, \quad \forall \gamma \in \mathrm{SL}_{2}(\mathbb{Z}).
@@ -1287,8 +1284,10 @@ Combined with `eqn:E2-transform-general`, we get
 $$`
 \begin{aligned}
 ((\partial_k F)|_{k+2}\gamma)(z)
-&= (cz + d)^{-k-2} \left(F'\left(\frac{az + b}{cz + d}\right) - \frac{k}{12}E_2\left(\frac{az + b}{cz + d}\right)F\left(\frac{az + b}{cz + d}\right)\right) \\
-&= (cz + d)^{-k-2} F'\left(\frac{az + b}{cz + d}\right) - \frac{k}{12} \left(E_2(z) - \frac{6ic}{\pi(cz + d)}\right) \cdot (cz + d)^{-k} F\left(\frac{az + b}{cz + d}\right) \\
+&= (cz + d)^{-k-2} \left(\begin{aligned}[t] &F'\left(\frac{az + b}{cz + d}\right)\\
+&- \frac{k}{12}E_2\left(\frac{az + b}{cz + d}\right)F\left(\frac{az + b}{cz + d}\right)\end{aligned}\right) \\
+&= (cz + d)^{-k-2} F'\left(\frac{az + b}{cz + d}\right) \\
+&\quad - \frac{k}{12} \left(E_2(z) - \frac{6ic}{\pi(cz + d)}\right) \cdot (cz + d)^{-k} F\left(\frac{az + b}{cz + d}\right) \\
 &= (F|_{k}\gamma)'(z) - \frac{k}{12} E_2(z) (F|_{k}\gamma)(z) \\
 &= \partial_{k} (F|_{k}\gamma)(z).
 \end{aligned}`
@@ -1318,14 +1317,14 @@ Combined with \eqref{eqn:E2-transform-general}, we get
 \end{proof}
 ```
 
-:::theorem "thm:serre-der-modularity" (lean := "serre_D_slash_invariant") (parent := "serre_derivative") (uses := "def:serre-der, def:Mk, thm:serre-der-equiv-action")
+:::theorem "thm:serre-der-modularity" (parent := "serre_derivative") (lean := "Derivative.serreDerivativeMF, Derivative.serreDerivative_slash_invariant") (uses := "def:Mk, def:serre-der, thm:serre-der-equiv-action")
 Let $`F` be a modular form of weight $`k` and level $`\Gamma`.
 Then $`\partial_{k}F` is a modular form of weight $`k + 2` of the same
 level.
 :::
 
 ```tex "thm:serre-der-modularity"
-\begin{theorem}\label{thm:serre-der-modularity}\uses{def:serre-der, def:Mk, thm:serre-der-equiv-action}\lean{serre_D_slash_invariant}\leanok
+\begin{theorem}\label{thm:serre-der-modularity}\uses{def:serre-der, def:Mk, thm:serre-der-equiv-action}\lean{Derivative.serreDerivativeMF, Derivative.serreDerivative_slash_invariant}\leanok
 Let $F$ be a modular form of weight $k$ and level $\Gamma$.
 Then, $\partial_{k}F$ is a modular form of weight $k + 2$ of the same level.
 \end{theorem}
@@ -1343,7 +1342,7 @@ $`F|_k\gamma = F` for all $`\gamma \in \Gamma`.
 \end{proof}
 ```
 
-:::theorem "thm:ramanujan-formula" (lean := "ramanujan_E₂, ramanujan_E₄, ramanujan_E₆, ramanujan_E₂', ramanujan_E₄', ramanujan_E₆'") (parent := "serre_derivative") (uses := "thm:serre-der-modularity, def:serre-der, lemma:E2-transform-general, cor:dim-mf")
+:::theorem "thm:ramanujan-formula" (parent := "serre_derivative") (lean := "Derivative.normalizedDerivOfComplex_E₂, Derivative.normalizedDerivOfComplex_E₄, Derivative.normalizedDerivOfComplex_E₆, Derivative.serreDerivative_E₂, Derivative.serreDerivative_E₄, Derivative.serreDerivative_E₆") (uses := "cor:dim-mf, def:serre-der, lemma:E2-transform-general, thm:serre-der-modularity")
 We have
 $$`E_2' = \frac{E_2^2 - E_4}{12}`
 $$`E_4' = \frac{E_2 E_4 - E_6}{3}`
@@ -1351,7 +1350,7 @@ $$`E_6' = \frac{E_2 E_6 - E_4^2}{2}.`
 :::
 
 ```tex "thm:ramanujan-formula"
-\begin{theorem}\label{thm:ramanujan-formula}\uses{thm:serre-der-modularity, def:serre-der, lemma:E2-transform-general, cor:dim-mf} \lean{ramanujan_E₂, ramanujan_E₄, ramanujan_E₆, ramanujan_E₂', ramanujan_E₄', ramanujan_E₆'} \leanok
+\begin{theorem}\label{thm:ramanujan-formula}\uses{thm:serre-der-modularity, def:serre-der, lemma:E2-transform-general, cor:dim-mf} \lean{Derivative.normalizedDerivOfComplex_E₂, Derivative.normalizedDerivOfComplex_E₄, Derivative.normalizedDerivOfComplex_E₆, Derivative.serreDerivative_E₂, Derivative.serreDerivative_E₄, Derivative.serreDerivative_E₆} \leanok
 We have
 \begin{align}
     E_2' &= \frac{E_2^2 - E_4}{12} \label{eqn:DE2} \\
@@ -1416,10 +1415,13 @@ $$`\Delta' = E_2 \Delta.`
 
 :::proof "cor:logder-disc-E2"
 By Ramanujan's formula `eqn:DE4` and `eqn:DE6`,
-$$`\Delta' = \frac{3 E_4^2 E_4' - 2 E_6 E_6'}{1728}
-= \frac{1}{1728} \left(3 E_4^2 \cdot \frac{E_2 E_4 - E_6}{3} - 2 E_6 \cdot \frac{E_2 E_6 - E_4^2}{2}\right)
-= \frac{E_2(E_4^3 - E_6^2)}{1728}
-= E_2\Delta.`
+$$`
+\begin{aligned}
+\Delta' = \frac{3 E_4^2 E_4' - 2 E_6 E_6'}{1728} \\
+&= \frac{1}{1728} \left(3 E_4^2 \cdot \frac{E_2 E_4 - E_6}{3} - 2 E_6 \cdot \frac{E_2 E_6 - E_4^2}{2}\right) \\
+&= \frac{E_2(E_4^3 - E_6^2)}{1728} \\
+&= E_2\Delta.
+\end{aligned}`
 :::
 
 ```tex "cor:logder-disc-E2" (slot := "proof")
@@ -1527,14 +1529,14 @@ and by considering $q$-series ($E_4$ has an invertible $q$-series), we get $f_2 
 \end{proof}
 ```
 
-:::theorem "thm:serre-der-prod-rule" (lean := "serre_D_mul") (parent := "serre_derivative") (uses := "def:serre-der")
+:::theorem "thm:serre-der-prod-rule" (parent := "serre_derivative") (lean := "Derivative.serreDerivative_mul") (uses := "def:serre-der")
 The Serre derivative satisfies the following product rule: for any quasimodular
 forms $`F` and $`G`,
 $$`\partial_{w_1 + w_2} (FG) = (\partial_{w_1}F)G + F (\partial_{w_2}G).`
 :::
 
 ```tex "thm:serre-der-prod-rule"
-\begin{theorem}\label{thm:serre-der-prod-rule}\uses{def:serre-der} \lean{serre_D_mul} \leanok
+\begin{theorem}\label{thm:serre-der-prod-rule}\uses{def:serre-der} \lean{Derivative.serreDerivative_mul} \leanok
 The Serre derivative satisfies the following product rule: for any quasimodular forms $F$ and $G$,
 \begin{equation}
     \partial_{w_1 + w_2} (FG) = (\partial_{w_1}F)G + F (\partial_{w_2}G).

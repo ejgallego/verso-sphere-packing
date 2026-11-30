@@ -5,6 +5,12 @@ import SpherePacking.CohnElkies.LPBound
 import SpherePacking.CohnElkies.Prereqs
 import SpherePacking.MagicFunction.PolyFourierCoeffBound
 import SpherePacking.MagicFunction.a.Eigenfunction
+import SpherePacking.MagicFunction.a.IntegralEstimates.I1
+import SpherePacking.MagicFunction.a.IntegralEstimates.I2
+import SpherePacking.MagicFunction.a.IntegralEstimates.I3
+import SpherePacking.MagicFunction.a.IntegralEstimates.I4
+import SpherePacking.MagicFunction.a.IntegralEstimates.I5
+import SpherePacking.MagicFunction.a.IntegralEstimates.I6
 import SpherePacking.MagicFunction.a.SpecialValues
 import SpherePacking.MagicFunction.b.Eigenfunction
 import SpherePacking.MagicFunction.b.SpecialValues
@@ -13,6 +19,7 @@ import SpherePacking.MagicFunction.a.Phi
 import SpherePacking.MagicFunction.b.Psi
 import SpherePacking.MainTheorem
 import SpherePacking.ModularForms.FG
+import SpherePacking.ModularForms.PhiTransform
 
 set_option autoImplicit false
 
