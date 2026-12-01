@@ -32,6 +32,7 @@ def config : Config where
 def renderConfig : RenderConfig where
   toConfig := config
 
+set_option maxHeartbeats 4000000 in
 def main (args : List String) : IO UInt32 :=
   Informal.PreviewManifest.blueprintMainWithPreviewData
     (%doc SpherePackingBlueprint.Contents)
