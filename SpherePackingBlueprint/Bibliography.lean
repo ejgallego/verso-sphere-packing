@@ -31,6 +31,18 @@ def ElkiesCohn : Citable := .article
     url := none
   }
 
+@[bib "CohnICM"]
+def CohnICM : Citable := .inProceedings
+  {
+    title := inlines!"The work of Maryna Viazovska"
+    authors := #[inlines!"Henry Cohn"]
+    year := 2023
+    booktitle := inlines!"Proceedings of the International Congress of Mathematicians 2022, Vol. 1, pp. 82–105"
+    editors := none
+    series := some (inlines!"EMS Press")
+    url := none
+  }
+
 @[bib "first.course"]
 def first_course : Citable := .inProceedings
   {
@@ -60,5 +72,17 @@ def Serre73 : Citable := .inProceedings
     year := 1973
     booktitle := inlines!"Springer New York"
     series := some (inlines!"Graduate Texts in Mathematics")
+    url := none
+  }
+
+@[bib "Mumford"]
+def Mumford : Citable := .inProceedings
+  {
+    title := inlines!"Tata Lectures on Theta I"
+    authors := #[inlines!"David Mumford"]
+    year := 1983
+    booktitle := inlines!"Progress in Mathematics"
+    editors := none
+    series := some (inlines!"Birkhäuser")
     url := none
   }

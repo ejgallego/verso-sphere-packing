@@ -274,9 +274,12 @@ $`\Lambda`. Combining {uses "lemma:sp-finite-density-bound"}[],
 {uses "lemma:lattice-points-bound"}[] and
 {uses "lemma:periodic-points-bounds"}[], we get the following inequality for
 the finite density:
-$$`|X / \Lambda| \cdot \frac{\Vol{\mathcal{B}_d(r / 2)}}{\Vol{\R^d / \Lambda}} \cdot \frac{\Vol{\mathcal{B}_d(R - r / 2 - 2L)}}{\Vol{\mathcal{B}_d(R)}}
-    \leq \Delta_{\mathcal{P}}(R)
-    \leq |X / \Lambda| \cdot \frac{\Vol{\mathcal{B}_d(r / 2)}}{\Vol{\R^d / \Lambda}} \cdot \frac{\Vol{\mathcal{B}_d(R + r / 2 + 2L)}}{\Vol{\mathcal{B}_d(R)}}.`
+$$`
+\begin{aligned}
+|X / \Lambda| \cdot \frac{\Vol{\mathcal{B}_d(r / 2)}}{\Vol{\R^d / \Lambda}} \cdot \frac{\Vol{\mathcal{B}_d(R - r / 2 - 2L)}}{\Vol{\mathcal{B}_d(R)}} \\
+&\leq \Delta_{\mathcal{P}}(R) \\
+&\leq |X / \Lambda| \cdot \frac{\Vol{\mathcal{B}_d(r / 2)}}{\Vol{\R^d / \Lambda}} \cdot \frac{\Vol{\mathcal{B}_d(R + r / 2 + 2L)}}{\Vol{\mathcal{B}_d(R)}}.
+\end{aligned}`
 Taking limit on both sides as $`R \to \infty` and apply the Sandwich theorem
 and {uses "lemma:volume-ball-ratio-limit"}[], we get
 $$`\Delta_{\mathcal{P}} = \limsup_{R \to \infty} \Delta_{\mathcal{P}}(R) = \lim_{R \to \infty} \Delta_{\mathcal{P}}(R) = |X / \Lambda| \cdot \frac{\Vol{\mathcal{B}_d(r / 2)}}{\Vol{\R^d / \Lambda}}.`

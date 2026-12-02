@@ -15,7 +15,6 @@ set_option linter.style.longLine false
 
 #doc (Manual) "Cohn-Elkies Bounds" =>
 
-
 :::group "ce_periodic"
 Linear programming bound for periodic sphere packings.
 :::
@@ -44,7 +43,7 @@ functions.
 The following theorem is the key result of \cite{ElkiesCohn}. (Note that the original theorem is stated for a class of functions more general then Schwartz functions.)
 ```
 
-:::theorem "thm:Cohn-Elkies-periodic" (lean := "LinearProgrammingBound'") (parent := "ce_periodic") (uses := "def:Fourier-Transform, SpherePacking.density")
+:::theorem "thm:Cohn-Elkies-periodic" (parent := "ce_periodic") (lean := "LinearProgrammingBound'") (uses := "SpherePacking.density, def:Fourier-Transform")
 Let $`X\subset\mathbb{R}^d` be a discrete subset such that
 $`\|x-y\|\geq 1` for any distinct $`x,y\in X`. Suppose that $`X` is
 $`\Lambda`-periodic with respect to some lattice
@@ -78,7 +77,11 @@ $$`\sum_{x\in X/\Lambda}\sum_{y\in X/\Lambda}\sum_{\ell\in  \Lambda}f(x-y+l)=\su
 follows from the Poisson summation formula.
 /- -/
 The right-hand side of the above equation can be written as
-$$`\sum_{x\in X/\Lambda}\sum_{y\in X/\Lambda}\frac{1}{\mathrm{vol}(\mathbb{R}^d/\Lambda)}\,\sum_{m\in \Lambda^*} \widehat{f}(m)\,e^{2\pi i m(x-y)}=\frac{1}{\mathrm{vol}(\mathbb{R}^d/\Lambda)}\,\sum_{m\in \Lambda^*} \widehat{f}(m)\cdot\big|\sum_{x\in X/\Lambda}e^{2\pi i m x}\big|^2.`
+$$`
+\begin{aligned}
+\sum_{x\in X/\Lambda}\sum_{y\in X/\Lambda}\frac{1}{\mathrm{vol}(\mathbb{R}^d/\Lambda)}\,\sum_{m\in \Lambda^*} \widehat{f}(m)\,e^{2\pi i m(x-y)}\\
+&=\frac{1}{\mathrm{vol}(\mathbb{R}^d/\Lambda)}\,\sum_{m\in \Lambda^*} \widehat{f}(m)\cdot\big|\sum_{x\in X/\Lambda}e^{2\pi i m x}\big|^2.
+\end{aligned}`
 Note that $`\big|\sum_{x\in X/\Lambda}e^{2\pi i m x}\big|^2\geq0` for all
 $`m\in\Lambda^*`. Moreover, the term corresponding to $`m=0` satisfies
 $`\big|\sum_{x\in X/\Lambda}e^{2\pi i 0 x}\big|^2=\sharp (X/\Lambda)^2`.
@@ -122,7 +125,7 @@ This finishes the proof of the theorem for periodic packings.
 \end{proof}
 ```
 
-:::theorem "thm:Cohn-Elkies-general" (lean := "LinearProgrammingBound") (parent := "ce_general")
+:::theorem "thm:Cohn-Elkies-general" (parent := "ce_general") (lean := "LinearProgrammingBound")
 Let $`f:\R^d\to\R` be a Schwartz function that is not identically zero and
 satisfies Cohn-Elkies condition 1 and Cohn-Elkies condition 2 above. Then the
 density of any $`\Lambda`-periodic sphere packing is bounded above by
@@ -147,12 +150,30 @@ The result follows immediately from Theorem
 \end{proof}
 ```
 
-The main step in our proof of {bpref "MainTheorem"}[] is the explicit
-construction of an optimal function. It will be convenient for us to scale this
-function by $`\sqrt{2}`.
+# The Shape of an Optimal Function
+
+The main step in our proof of {bpref "MainTheorem"}[] is the explicit construction of an optimal function for $`d = 8`. Before stating what we shall prove, we record what _optimality_ forces upon such a function; this analysis, which follows the discussion in {citep CohnICM}[] (p. 8), dictates the entire construction of Section {ref "sec: fourier double zeroes"}[Fourier Eigenfunctions with Double Zeroes].
 
 ```tex
-The main step in our proof of \cref{MainTheorem} is the explicit construction of an optimal function. It will be convenient for us to scale this function by $\sqrt{2}$.
+The main step in our proof of \cref{MainTheorem} is the explicit construction of an optimal function for $d = 8$. Before stating what we shall prove, we record what \emph{optimality} forces upon such a function; this analysis, which follows the discussion in \cite[p.~8]{CohnICM}, dictates the entire construction of Section~\ref{sec: fourier double zeroes}.
+```
+
+Suppose $`f` is a Schwartz function satisfying `eqn:Cohn-Elkies-condition-1` and `eqn:Cohn-Elkies-condition-2` whose bound in Theorem {bpref "thm:Cohn-Elkies-periodic"}[] is attained by some $`\Lambda`-periodic packing with centres $`X`. Then every inequality in the proof of Theorem {bpref "thm:Cohn-Elkies-periodic"}[] must be an equality. In our case, our candidate packing is a lattice packing, so we set $`X = \Lambda`. Moreover, it is enough to find a radial function $`f`. Equality in `eqn: sharp X 1` then says that _$`f` vanishes at all non-zero lattice points_. By `eqn:Cohn-Elkies-condition-1`, those of norm $`> 1` must be _double_ zeroes of the radial profile of $`f`, since a sign change there would contradict $`f \leq 0` on $`\{\|x\| \geq 1\}`; at norm exactly $`1`, a simple zero is possible. Finally, equality in `eqn: sharp X 2` forces $`\widehat{f}(m) = 0` for all non-zero $`m \in \Lambda^*`; for $`\Lambda = \Lambda_8`, which is self-dual, these are the same points again.
+
+```tex
+Suppose $f$ is a Schwartz function satisfying \eqref{eqn:Cohn-Elkies-condition-1} and \eqref{eqn:Cohn-Elkies-condition-2} whose bound in Theorem~\ref{thm:Cohn-Elkies-periodic} is attained by some $\Lambda$-periodic packing with centres $X$. Then every inequality in the proof of Theorem~\ref{thm:Cohn-Elkies-periodic} must be an equality. In our case, our candidate packing is a lattice packing, so we set $X = \Lambda$. Moreover, it is enough to find a radial function $f$. Equality in \eqref{eqn: sharp X 1} then says that \emph{$f$ vanishes at all non-zero lattice points}. By \eqref{eqn:Cohn-Elkies-condition-1}, those of norm $> 1$ must be \emph{double} zeroes of the radial profile of $f$, since a sign change there would contradict $f \leq 0$ on $\{\|x\| \geq 1\}$; at norm exactly $1$, a simple zero is possible. Finally, equality in \eqref{eqn: sharp X 2} forces $\widehat{f}(m) = 0$ for all non-zero $m \in \Lambda^*$; for $\Lambda = \Lambda_8$, which is self-dual, these are the same points again.
+```
+
+Since the conditions `eqn:Cohn-Elkies-condition-1` and `eqn:Cohn-Elkies-condition-2` depend only on $`\norm{x}`, we may restrict our search to _radial_ functions (Definition {bpref "def:radial-function"}[]), and by Lemma {bpref "lemma:eigenfunction-decomposition"}[] it suffices to construct a $`+1`- and a $`-1`-eigenfunction of the Fourier transform, each with (double) zeroes at the appropriate lattice points, and take a suitable linear combination.
+
+```tex
+Since the conditions \eqref{eqn:Cohn-Elkies-condition-1} and \eqref{eqn:Cohn-Elkies-condition-2} depend only on $\norm{x}$, we may restrict our search to \emph{radial} functions (Definition~\ref{def:radial-function}), and by Lemma~\ref{lemma:eigenfunction-decomposition} it suffices to construct a $+1$- and a $-1$-eigenfunction of the Fourier transform, each with (double) zeroes at the appropriate lattice points, and take a suitable linear combination.
+```
+
+It will be convenient to work at the scale of $`\Lambda_8` itself, whose non-zero vectors have norms $`\sqrt{2n}`, $`n \geq 1`, rather than rescaling the lattice to separation $`1`. We therefore aim for the following.
+
+```tex
+It will be convenient to work at the scale of $\Lambda_8$ itself, whose non-zero vectors have norms $\sqrt{2n}$, $n \geq 1$, rather than rescaling the lattice to separation $1$. We therefore aim for the following.
 ```
 
 :::theorem "thm:g" (parent := "ce_optimal_function") (uses := "thm:g1")
@@ -173,6 +194,14 @@ g(0)&=\widehat{g}(0)=1.\label{eqn:g3}
 \end{theorem}
 ```
 
+Theorem {bpref "thm:Cohn-Elkies-general"}[] applied to the rescaled function $`f(x):=g(\sqrt{2}\, x)`, which satisfies `eqn:Cohn-Elkies-condition-1` and `eqn:Cohn-Elkies-condition-2` with $`f(0)/\widehat{f}(0) = 16\, g(0)/\widehat{g}(0) = 16`, immediately implies {bpref "MainTheorem"}[]: recalling that $`\Vol{B_{2k}(0, r)} = r^{2k}\pi^k/k!` (a fact already available in Mathlib), the resulting bound is
+$$`16 \cdot \Vol{B_8(0, 1/2)} = 16 \cdot \frac{1}{2^8}\cdot\frac{\pi^4}{24} = \frac{\pi^4}{384},`
+which is precisely the density of the $`E_8` packing. In general the bound is $`g(0)/\widehat{g}(0)` times this density, so it is sharp precisely because of the normalisation `eqn:g3`: an optimal $`g` must satisfy $`g(0) = \widehat{g}(0)`.
+
 ```tex
-Theorem \ref{thm:Cohn-Elkies-general} applied to the optimal function $f(x)=g(x/\sqrt{2})$ immediately implies \cref{MainTheorem}.
+Theorem \ref{thm:Cohn-Elkies-general} applied to the rescaled function $f(x):=g(\sqrt{2}\, x)$, which satisfies \eqref{eqn:Cohn-Elkies-condition-1} and \eqref{eqn:Cohn-Elkies-condition-2} with $f(0)/\widehat{f}(0) = 16\, g(0)/\widehat{g}(0) = 16$, immediately implies \cref{MainTheorem}: recalling that $\Vol{B_{2k}(0, r)} = r^{2k}\pi^k/k!$ (a fact already available in Mathlib), the resulting bound is
+\[
+  16 \cdot \Vol{B_8(0, 1/2)} = 16 \cdot \frac{1}{2^8}\cdot\frac{\pi^4}{24} = \frac{\pi^4}{384},
+\]
+which is precisely the density of the $E_8$ packing. In general the bound is $g(0)/\widehat{g}(0)$ times this density, so it is sharp precisely because of the normalisation \eqref{eqn:g3}: an optimal $g$ must satisfy $g(0) = \widehat{g}(0)$.
 ```

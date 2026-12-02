@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   pages:
-    uses: leanprover/verso-blueprint/.github/workflows/blueprint-pages.yml@v4.35.0
+    uses: leanprover/verso-blueprint/.github/workflows/blueprint-pages.yml@75668a78feb6974ae113602bdedd7826de8543dd
     with:
       checkout_submodules: true
       harness_enabled: true
