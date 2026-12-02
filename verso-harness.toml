@@ -43,3 +43,6 @@ proposition = "lemma_"
 native_warnings = false
 docstring_warnings = false
 strict_external_code = true
+
+[lt.source_label_aliases]
+"def: h" = "def:h"
