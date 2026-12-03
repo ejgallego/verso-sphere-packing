@@ -1112,7 +1112,7 @@ $T=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$, and
 $S=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ be elements of $\Gamma_1$.
 ```
 
-:::definition "def:psiI-psiT-psiS" (parent := "magic_psi_construction") (lean := "ψI, ψS, ψT") (uses := "def: h")
+:::definition "def:psiI-psiT-psiS" (parent := "magic_psi_construction") (lean := "ψI, ψS, ψT") (uses := "def:h")
 Define
 $$`\psi_I\,:=\,h-h|_{-2}ST`
 $$`\psi_T\,:=\,\psi_I|_{-2}T`
