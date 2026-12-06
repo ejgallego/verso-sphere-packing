@@ -2,7 +2,7 @@ import Lake
 open Lake DSL
 
 require SpherePacking from "./Sphere-Packing-LaTeX-Reference"
-require VersoBlueprint from git "https://github.com/leanprover/verso-blueprint.git" @ "75668a78feb6974ae113602bdedd7826de8543dd"
+require VersoBlueprint from git "https://github.com/leanprover/verso-blueprint.git" @ "1b9f303ce0bd8adcc3d092c35204ce528e2e0820"
 require mathlib from git "https://github.com/leanprover-community/mathlib4" @ "v4.37.0-rc1"
 
 package SpherePackingBlueprint where
